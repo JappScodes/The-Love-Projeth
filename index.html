@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Protocolo: Conquista</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="stars"></div>
+    
+    <div class="music-container">
+        <div class="music-control" onclick="toggleMusic()">🎵</div>
+        <p class="music-legend">presiona para escuchar, The Night We Met</p>
+    </div>
+    <audio id="bgMusic" src="music/tnwm.mp3" loop></audio>
+
+    <div id="phase-0" class="interface animate__animated animate__fadeIn">
+        <h1>Iniciando...</h1>
+        <p>Cargando base de datos del corazón.</p>
+        <div class="scanner-line" id="loader"></div>
+    </div>
+
+    <div id="phase-1" class="interface hidden animate__animated animate__fadeInUp">
+        <h1>🔒 Acceso Restringido</h1>
+        <p>Identifícate. ¿Cuál es tu equipo de futbol favarito?</p>
+        <p style="font-size: 0.8rem; color: #ccc;">Formato: escribe todo en minuscula</p>
+        <input type="text" id="passInput" placeholder="Escribe aquí...">
+        <button class="btn" onclick="checkPass()">Entrar</button>
+        <p id="error-msg" class="hidden" style="color: #ff4757;">⚠️ Acceso denegado, impostora.</p>
+    </div>
+
+    <div id="phase-2" class="interface hidden animate__animated animate__fadeInUp">
+        <h2>📂 Archivo Desbloqueado</h2>
+        <img src="image/img2.jpg" class="photo-frame" alt="Recuerdo">
+        <p id="memory-text">"cuando te vi por primera vez me di cuenta de que eras especial."</p>
+        <button class="btn" onclick="nextPhase(3)">Continuar ></button>
+    </div>
+
+    <div id="phase-3" class="interface hidden animate__animated animate__zoomIn">
+        <h1>💓 Prueba de Velocidad</h1>
+        <p>Para demostrar que tienes interés, dale click al corazón 10 veces en 5 segundos.</p>
+        <div style="margin: 20px;">
+            <button class="heart-btn" onclick="clickHeart()">❤️</button>
+        </div>
+        <p>Clicks: <span id="click-count" style="font-weight:bold; font-size: 1.5rem;">0</span>/10</p>
+        <div id="timer-bar" class="scanner-line" style="width: 100%; background: #6c5ce7;"></div>
+    </div>
+
+    <div id="phase-4" class="interface hidden animate__animated animate__fadeIn">
+        <h1>🔄 Analizando Compatibilidad...</h1>
+        <div style="font-size: 3rem;">🧬</div>
+        <p>Calculando porcentaje de éxito de una posible cita al cine...</p>
+        <p id="scan-msg">Iniciando análisis...</p>
+        <p id="scan-status">0%</p>
+        <div class="scanner-line" id="scan-bar"></div>
+    </div>
+
+    <div id="phase-5" class="interface hidden animate__animated animate__pulse">
+        <img src="image/img1.jpg" class="photo-frame" style="border-color: var(--primary);" alt="Final">
+        <h1>Informe Final</h1>
+        <p>El sistema dice que somos un 100% compatibles.</p>
+        <h2 style="margin: 20px 0;">¿Me disculpas y aceptas?</h2>
+        
+        <div style="height: 120px; position: relative;">
+            <button class="btn" style="background: linear-gradient(45deg, #11998e, #38ef7d);" onclick="acceptLove()">¡SÍ, QUIERO!</button>
+            <button id="btnNo" class="btn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div id="phase-6" class="interface hidden animate__animated animate__tada">
+        <h1>🎉 ¡CITA AGENDADA! 🎉</h1>
+        <p>Sabía que no podrías resistirte al algoritmo del amor.</p>
+        <p>pon una nota en instagram con un 🩵​ para saber que me disculpaste</p>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
